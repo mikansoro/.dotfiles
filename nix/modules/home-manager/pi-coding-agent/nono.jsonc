@@ -14,7 +14,6 @@
   "workdir": { "access": "readwrite" },
   "filesystem": {
     "allow": [
-      "~/.config/gh",
       "/tmp/jiti", // extensions are transpiled at runtime here
       // wt bare repo: enough to commit; .bare itself (hooks, config) stays read-only
       "$WORKDIR/../.bare/objects",
@@ -35,11 +34,19 @@
     "block": false,
     "allow_domain": [],
     "credentials": [
+      "gh",
       // "github-token"
     ],
     "open_port": [],
     "listen_port": [],
     "custom_credentials": {
+      // real token comes from host-side `gh auth token`; sandbox only sees a phantom
+      "gh": {
+        "upstream": "https://api.github.com",
+        "credential_key": "cmd://gh",
+        "env_var": "GH_TOKEN",
+        "credential_format": "token {}"
+      },
       // "github-token": {
       //   "upstream": "https://api.github.com",
       //   "credential_key": "op://agent-use/github-agent-readonly/password",
@@ -50,9 +57,18 @@
     }
   },
   "env_credentials": {},
+  "credential_capture": {
+    "gh": {
+      "command": ["/etc/profiles/per-user/michael/bin/gh", "auth", "token"],
+      "timeout_secs": 5,
+      "cache_ttl_secs": 900
+    }
+  },
   "environment": {
     "deny_vars": ["*TOKEN*", "*KEY*", "*SECRET*"],
-    "case_insensitive_vars": true
+    "case_insensitive_vars": true,
+    // gh needs a config dir; keep it away from the real ~/.config/gh
+    "set_vars": { "GH_CONFIG_DIR": "$HOME/.pi/gh" }
   },
   "hooks": {},
   "rollback": {
