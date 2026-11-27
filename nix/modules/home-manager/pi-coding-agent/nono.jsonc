@@ -15,10 +15,10 @@
   "filesystem": {
     "allow": [
       "~/.config/gh",
-      "/tmp/jiti", // extensions are transpiled at runtime here
-      "../.bare"
+      "/tmp/jiti" // extensions are transpiled at runtime here
     ],
-    "read": [],
+    // wt bare repo; read-only so the agent can't plant git hooks/config
+    "read": ["$WORKDIR/../.bare"],
     "write": [],
     "allow_file": [],
     "read_file": [],
@@ -46,6 +46,10 @@
     }
   },
   "env_credentials": {},
+  "environment": {
+    "deny_vars": ["*TOKEN*", "*KEY*", "*SECRET*"],
+    "case_insensitive_vars": true
+  },
   "hooks": {},
   "rollback": {
     "exclude_patterns": [],
