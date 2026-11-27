@@ -15,9 +15,13 @@
   "filesystem": {
     "allow": [
       "~/.config/gh",
-      "/tmp/jiti" // extensions are transpiled at runtime here
+      "/tmp/jiti", // extensions are transpiled at runtime here
+      // wt bare repo: enough to commit; .bare itself (hooks, config) stays read-only
+      "$WORKDIR/../.bare/objects",
+      "$WORKDIR/../.bare/refs",
+      "$WORKDIR/../.bare/logs",
+      "$WORKDIR/../.bare/worktrees"
     ],
-    // wt bare repo; read-only so the agent can't plant git hooks/config
     "read": ["$WORKDIR/../.bare"],
     "write": [],
     "allow_file": [],
