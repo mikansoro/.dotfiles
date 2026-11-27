@@ -15,7 +15,7 @@
   "filesystem": {
     "allow": [
       "~/.config/gh",
-      "/tmp/jiti" // extensions are transpiled at runtime here
+      "/tmp/jiti", // extensions are transpiled at runtime here
       "../.bare"
     ],
     "read": [],
