@@ -15,6 +15,8 @@
   "filesystem": {
     "allow": [
       "/tmp/jiti", // extensions are transpiled at runtime here
+      // pnpm store lock dir; must exist before launch (tmpfiles rule in default.nix)
+      "$XDG_RUNTIME_DIR/pnpm-store-operation-locks-$UID",
       // wt bare repo: enough to commit; .bare itself (hooks, config) stays read-only
       "$WORKDIR/../.bare/objects",
       "$WORKDIR/../.bare/refs",
@@ -67,8 +69,17 @@
   "environment": {
     "deny_vars": ["*TOKEN*", "*KEY*", "*SECRET*"],
     "case_insensitive_vars": true,
-    // gh needs a config dir; keep it away from the real ~/.config/gh
-    "set_vars": { "GH_CONFIG_DIR": "$HOME/.pi/gh" }
+    "set_vars": {
+      // gh needs a config dir; keep it away from the real ~/.config/gh
+      "GH_CONFIG_DIR": "$HOME/.pi/gh",
+      // shared /tmp is write-only and ~/go isn't granted; use sandbox-only dirs
+      // under ~/.cache (already readwrite). TMPDIR must exist: see default.nix.
+      "TMPDIR": "$HOME/.cache/pi-sandbox/tmp",
+      "GOPATH": "$HOME/.cache/pi-sandbox/go",
+      // don't let pnpm download the version a project pins: the download can't
+      // run on NixOS, and its store dir is shared with (and executed by) the host
+      "pnpm_config_pm_on_fail": "warn"
+    }
   },
   "hooks": {},
   "rollback": {

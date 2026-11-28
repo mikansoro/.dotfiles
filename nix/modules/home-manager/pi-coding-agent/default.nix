@@ -72,6 +72,13 @@ in {
       piSearxng   = mkMergedConfig "searxng.json"   searxngConfig;
       piLlamaSwap = mkMergedConfig "llama-swap.json" llamaSwapConfig;
     };
+
+    # Dirs granted by nono.jsonc. nono skips grants on missing paths, so create
+    # them up front (%t is wiped on logout; tmpfiles recreates it at login).
+    systemd.user.tmpfiles.rules = [
+      "d %h/.cache/pi-sandbox/tmp 0700 - - -"           # sandbox TMPDIR
+      "d %t/pnpm-store-operation-locks-%U 0700 - - -"   # pnpm store locks
+    ];
     
     home.file.".pi/agent/extensions".source = ./extensions;
     # auth.json: never touched. Pi owns it, user writes via /login.
