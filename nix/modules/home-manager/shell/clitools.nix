@@ -12,7 +12,7 @@
       tmux
       tree
       yq-go
-    ] ++ lib.optionals (!pkgs.stdenv.isDarwin) [
+    ] ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
       whois
     ];
 
@@ -45,7 +45,7 @@
     programs.bash.enable = true;
 
     programs.fzf = {
-      enable = true;
+      enable = false;
       enableZshIntegration = true;
     };
 

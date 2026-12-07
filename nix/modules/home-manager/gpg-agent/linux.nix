@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 {
-  config = lib.mkIf (config.mikansoro.gpgAgent.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (config.mikansoro.gpgAgent.enable && pkgs.stdenv.hostPlatform.isLinux) {
     # TODO: port this to nix-darwin, because it tries to create systemd services (not supported on macos)
     services.gpg-agent = {
       enable = true;

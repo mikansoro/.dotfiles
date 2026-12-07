@@ -32,11 +32,11 @@
         lua-language-server
         pyright
         yaml-language-server
-      ] ++ lib.optionals (!pkgs.stdenv.isDarwin) [
+      ] ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
         libvterm
         wl-clipboard
         xclip
-      ] ++ lib.optionals (pkgs.stdenv.isDarwin) [
+      ] ++ lib.optionals (pkgs.stdenv.hostPlatform.isDarwin) [
         cmake               # for some reason the default make on macos 14 doesn't work for compiling vterm
       ];
     };

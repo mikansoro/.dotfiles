@@ -13,7 +13,7 @@
 
           color_scheme = 'Rapture',
           font = wezterm.font('Source Code Pro'),
-          font_size = ${ if pkgs.stdenv.isDarwin then "13.0" else "10.0" },
+          font_size = ${ if pkgs.stdenv.hostPlatform.isDarwin then "13.0" else "10.0" },
           front_end = "WebGpu",
 
           initial_cols = 120,

@@ -4,6 +4,7 @@
   config = lib.mkIf config.mikansoro.firefox.enable {
     programs.firefox = {
       enable = true;
+      configPath = "${config.xdg.configHome}/mozilla/firefox";
       policies = lib.mkForce {
         DisableAppUpdate = true;
         DisableTelemetry = true;

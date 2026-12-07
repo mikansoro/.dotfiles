@@ -4,6 +4,7 @@
   config = lib.mkIf config.mikansoro.shell.enable {
     programs.zsh = {
       enable = true;
+      dotDir = "${config.xdg.configHome}/zsh"; # set new default for state directory older than 26.05
       enableCompletion = true;
       shellAliases = {
         g = "git";

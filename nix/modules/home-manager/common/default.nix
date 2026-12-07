@@ -17,12 +17,12 @@
         gnumake
         ipmitool
         jless
-        kubectl
+        (lib.hiPrio kubectl) # minikube ships a bin/kubectl shim
         kubectx
         k9s
         kubernetes-helm
         kustomize
-        minikube
+        #minikube
         moreutils # extra utilities
         mosh
         nmap
@@ -42,7 +42,7 @@
         unstable.yt-dlp
         wt
         zip
-      ] ++ lib.optionals (!pkgs.stdenv.isDarwin) [
+      ] ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
         # TODO(mrowland): revert to stable after upgrade to 25.05
         # need https://github.com/NixOS/nixpkgs/pull/358620 for IME support in plasma
         unstable.chromium

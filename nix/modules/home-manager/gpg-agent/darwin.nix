@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 {
-  config = lib.mkIf (config.mikansoro.gpgAgent.enable && pkgs.stdenv.isDarwin) {
+  config = lib.mkIf (config.mikansoro.gpgAgent.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     xdg.configFile."gnupg/gpg-agent.conf".text = ''
       enable-ssh-support
       default-cache-ttl 60

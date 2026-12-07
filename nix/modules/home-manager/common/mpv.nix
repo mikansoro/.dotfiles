@@ -35,7 +35,7 @@ in
         # discord screenshare on wayland can only listen from the
         # pulseaudio sink, any app that uses pipewire directly
         # (default for mpv if available) will have no audio. upstream bug
-        ao = lib.mkIf (!pkgs.stdenv.isDarwin) "pulse";
+        ao = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) "pulse";
 
         # video
         vo = "gpu-next";

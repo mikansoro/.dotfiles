@@ -2,7 +2,7 @@
   description = "mikansoro system config";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     really-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
@@ -10,12 +10,12 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -30,7 +30,7 @@
     };
 
     flox = {
-      url = "github:flox/flox?tag=v1.12.1";
+      url = "github:flox/flox?ref=refs/tags/v1.19.4";
     };
 
     # handles .app bundle sync
@@ -112,9 +112,9 @@
         };
         pi-extensions = final: _prev: {
           piExtensions = {
-            llama-swap = inputs.pi-llama-swap.packages.${final.system}.default;
-            searxng = inputs.pi-searxng.packages.${final.system}.default;
-            cc-commands = inputs.pi-cc-commands.packages.${final.system}.default;
+            llama-swap = inputs.pi-llama-swap.packages.${final.stdenv.hostPlatform.system}.default;
+            searxng = inputs.pi-searxng.packages.${final.stdenv.hostPlatform.system}.default;
+            cc-commands = inputs.pi-cc-commands.packages.${final.stdenv.hostPlatform.system}.default;
             #pi-lens = final.pi-lens;
             pi-mcp-adapter = final.pi-mcp-adapter;
           };
