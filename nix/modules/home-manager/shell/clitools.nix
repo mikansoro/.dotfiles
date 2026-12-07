@@ -21,6 +21,7 @@
       enable = true;
       package = pkgs.unstable.atuin;
       enableZshIntegration = true;
+      daemon.enable = true;
       flags = [ "--disable-up-arrow" ];
       settings = {
         update_check = false;
