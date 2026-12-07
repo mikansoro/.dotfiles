@@ -87,3 +87,11 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+
+;; evil-snipe defines its obsolete `evil-snipe-mode-map' alias before the
+;; globalized modes, so `define-minor-mode' binds the local keymap to the
+;; always-on global mode. That ignores `evil-snipe-disabled-modes' and
+;; shadows keys like magit's `s'. Drop the global-mode keymap entries.
+(after! evil-snipe
+  (dolist (mode '(evil-snipe-mode evil-snipe-override-mode))
+    (setq minor-mode-map-alist (assq-delete-all mode minor-mode-map-alist))))
