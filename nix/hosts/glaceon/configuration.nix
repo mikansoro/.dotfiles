@@ -54,6 +54,13 @@
   #   powerOnBoot = true;
   # };
 
+  # Personal Rex server; reach it with `rex -S ssh://michael@glaceon`.
+  mikansoro.rex = {
+    enable = true;
+    rune.enable = true;
+    iosApp.enable = true;
+  };
+
   # hostname
   networking.domain = "int.mikansystems.com";
   networking.hostName = "glaceon"; # Define your hostname.

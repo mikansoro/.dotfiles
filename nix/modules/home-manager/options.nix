@@ -12,5 +12,10 @@
     firefox.enable = lib.mkEnableOption "Firefox with policies";
     gpgAgent.enable = lib.mkEnableOption "GPG agent";
     server.enable = lib.mkEnableOption "minimal server packages";
+    rex = {
+      enable = lib.mkEnableOption "the Rex client";
+      server.enable = lib.mkEnableOption "a personal Rex server (systemd user service)";
+      rune.enable = lib.mkEnableOption "rex-rune";
+    };
   };
 }

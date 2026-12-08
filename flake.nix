@@ -72,6 +72,14 @@
       url = "github:mikansoro/pi-cc-commands";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    # keep its own nixpkgs pin: needs newer rust/zig, and cachix hits depend on it
+    rex-rune.url = "github:shuv1337/rex-rune";
+
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{
