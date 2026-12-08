@@ -72,6 +72,11 @@
       url = "github:mikansoro/pi-cc-commands";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{
@@ -225,6 +230,7 @@
         togekiss = nixosServer "x86_64-linux";
         chikorita = nixosServer "x86_64-linux";
         michaelr-z = nixosServer "x86_64-linux";
+        michaelr-z-c2 = nixosServer "x86_64-linux";
       };
 
       homeConfigurations = {
