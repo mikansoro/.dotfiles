@@ -98,3 +98,17 @@ Work in slots via their paths (e.g. `./<repo>/slot-4`). Never create worktrees w
 
 If `wt list` returns "not a wt-managed repository", inform the user and ask what they'd like to do next. 
 **NEVER** run `wt adopt` on your own. 
+
+## When to search past sessions with Atuin
+
+Search earlier sessions (`atuin_threads_search`, then `atuin_threads_read`) before acting when:
+
+- The request points back to earlier work: "again", "still", "continue", "last time", "like before", "we decided".
+- A ticket, PR, branch, or design comes up that an earlier session likely worked on.
+- You're about to make a design or scope choice the user may have settled already (naming, where code lives, what to include).
+- Something keeps coming back (a recurring failure, a flaky check, a known issue).
+- You're about to ask the user a question an earlier session may have answered.
+
+Skip it for self-contained tasks with no history.
+
+A decision you find stands unless the facts have changed. Confirm it still matches the code or ticket before relying on it.

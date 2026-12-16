@@ -57,6 +57,12 @@ in
               command = lib.getExe statusline;
             };
           };
+          mcpServers = {
+            atuin = {
+              command = "${pkgs.atuin}/bin/atuin";
+              args = [ "mcp" ];
+            };
+          };
           lspServers = {
             go = {
               command = "${pkgs.gopls}/bin/gopls"; 

@@ -29,6 +29,14 @@
         sync_address = "https://atuin.int.mikansystems.com";
         sync_frequency = "5m";
         secrets_filter = true;
+        threads = {
+          enabled = true;
+          capture = true;
+          #resume = {
+          #  # https://docs.atuin.sh/main/ai/threads/#settings
+          #  claude = "claude --resume {id}";
+          #};
+        };
       };
     };
 
