@@ -25,6 +25,7 @@ in
             fallbackModel = ["sonnet"];
             effortLevel = "high";
             spinnerTipsEnabled = false;
+            idleCompaction = false;
 
             env = {
               CLAUDE_CODE_ENABLE_TELEMETRY = "0";
