@@ -82,6 +82,8 @@ in
                   [
                     "Bash(git commit *)"
                     "Bash(git -C * commit *)"
+                    "Bash(git -c * commit *)"
+                    "Bash(git --no-pager commit *)"
                   ];
               }
             ];
