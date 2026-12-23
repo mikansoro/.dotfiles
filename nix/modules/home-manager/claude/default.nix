@@ -6,6 +6,14 @@ let
     runtimeInputs = [ pkgs.coreutils pkgs.jq pkgs.git ];
     text = builtins.readFile ./statusline.sh;
   };
+
+  # Holds back a model-run `git commit` until the comment and doc lines it
+  # adds have been re-read against the writing rules.
+  commentAudit = pkgs.writeShellApplication {
+    name = "claude-comment-audit";
+    runtimeInputs = [ pkgs.coreutils pkgs.findutils pkgs.gawk pkgs.gnused pkgs.jq pkgs.git ];
+    text = builtins.readFile ./reevaluate-comments-on-commit.sh;
+  };
 in
 {
   config = lib.mkIf config.mikansoro.claude.enable (lib.mkMerge [
@@ -60,6 +68,21 @@ in
               type = "command";
               command = lib.getExe statusline;
             };
+            hooks.PreToolUse = [
+              {
+                matcher = "Bash";
+                hooks = [
+                  {
+                    type = "command";
+                    # Every git call, so `git -C <dir> commit` is seen too;
+                    # the script ignores anything that is not a commit.
+                    "if" = "Bash(git *)";
+                    command = lib.getExe commentAudit;
+                    timeout = 30;
+                  }
+                ];
+              }
+            ];
           };
           mcpServers = {
             atuin = {
