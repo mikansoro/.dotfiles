@@ -71,16 +71,18 @@ in
             hooks.PreToolUse = [
               {
                 matcher = "Bash";
-                hooks = [
-                  {
+                # An `if` holds one rule, so each commit form has a handler.
+                hooks = map
+                  (rule: {
                     type = "command";
-                    # Every git call, so `git -C <dir> commit` is seen too;
-                    # the script ignores anything that is not a commit.
-                    "if" = "Bash(git *)";
+                    "if" = rule;
                     command = lib.getExe commentAudit;
                     timeout = 30;
-                  }
-                ];
+                  })
+                  [
+                    "Bash(git commit *)"
+                    "Bash(git -C * commit *)"
+                  ];
               }
             ];
           };
