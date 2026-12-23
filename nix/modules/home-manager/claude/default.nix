@@ -24,6 +24,9 @@ in
             alwaysThinkingEnabled = true;
             fallbackModel = ["sonnet"];
             effortLevel = "high";
+            # Top-level effortLevel in user settings is ignored for Opus 5.5 and newer.
+            # Per-model form:
+            # modelSettings."claude-opus-5-5".effortLevel = "high";
             spinnerTipsEnabled = false;
             idleCompaction = false;
 
