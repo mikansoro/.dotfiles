@@ -10,7 +10,7 @@
 
   environment.systemPackages = with pkgs; [
     sane-backends
-    gscan2pdf
+    scantpaper
     simple-scan
   ];
 }

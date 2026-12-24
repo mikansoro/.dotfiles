@@ -19,7 +19,6 @@
   boot.initrd.luks.devices = {
     root = {
       device = "/dev/disk/by-uuid/606849d7-64ac-41a5-b3a3-1f2eb15fccb8"; # /dev/nvme0n1p2
-      preLVM = true;
     };
   };
 
@@ -93,10 +92,10 @@
   };
   # End Tailscale
 
-  services.mullvad-vpn = {
-    enable = true;
-    package = pkgs.mullvad-vpn;
-  };
+  #services.mullvad-vpn = {
+  #  enable = true;
+  #  package = pkgs.mullvad-vpn;
+  #};
 
   fileSystems."/remotehome" = {
     device = "172.16.1.10:/mnt/data1/homedirs/michael";  # server IP : exported path
