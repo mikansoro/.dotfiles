@@ -29,6 +29,9 @@ in
             # modelSettings."claude-opus-5-5".effortLevel = "high";
             spinnerTipsEnabled = false;
             idleCompaction = false;
+            # Use the full 1M window instead of the 400k "auto" default.
+            # Capped at each model's own context window.
+            autoCompactWindow = 1000000;
 
             env = {
               CLAUDE_CODE_ENABLE_TELEMETRY = "0";
