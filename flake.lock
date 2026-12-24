@@ -763,11 +763,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1798069634,
-        "narHash": "sha256-1YShLD17uY7CtD8yGYDkNGEd/nyjLoRn1B+d1WII+Jg=",
+        "lastModified": 1798094105,
+        "narHash": "sha256-Wo2SdT+cvBgmdEm2pO6zy4kGObaJYOKVD81szVuaeuI=",
         "ref": "refs/heads/main",
-        "rev": "a5ce0eb19e61e427394289f44cfa2a79bb6529d3",
-        "revCount": 49,
+        "rev": "2d62df47e6f74d535918f7fbee64805dd3966354",
+        "revCount": 53,
         "type": "git",
         "url": "ssh://git@github.com/mikansoro/wt"
       },
