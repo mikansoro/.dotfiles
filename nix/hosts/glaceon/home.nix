@@ -34,6 +34,8 @@
       mkvtoolnix
       handbrake
       whipper
+      unstable.nono
+      thunderbird
     ];
   };
 }
