@@ -343,11 +343,11 @@
     },
     "nix-private": {
       "locked": {
-        "lastModified": 1797990524,
-        "narHash": "sha256-TOFZbmZ2JgXCu50VNQVsQT/Y1yrT/zeMnV5XmU6R+p8=",
+        "lastModified": 1798107175,
+        "narHash": "sha256-ykt9KM2L/lDl6TzwtXGWRoag1UIEsGXlZ8dXYjeZlfo=",
         "ref": "refs/heads/main",
-        "rev": "aae2456dc5cdaf162a33f9ee05980f50d9a2b7cc",
-        "revCount": 20,
+        "rev": "536ec834a0e492692c40c04b8ffe251109dee3a4",
+        "revCount": 21,
         "type": "git",
         "url": "ssh://git@github.com/mikansoro/nix-private"
       },
