@@ -59,12 +59,12 @@
         nextcloud-client
         remmina
         filebot
-        
+        forgejo-cli
         #unstable.opencode
         
         unstable.discord
         signal-desktop
-        vesktop
+        #vesktop
         #webcord
       ];
     };
