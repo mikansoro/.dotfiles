@@ -4,6 +4,7 @@
 |-------|-------|
 | Date | {DATE} |
 | URL | {URL} |
+| Commit | {branch and short hash of the build under test, or "unknown" when the source is not local} |
 | Profiles | {PROFILES, with viewport and DPR} |
 | Evaluators | {LENSES} |
 | agent-browser | {VERSION} |

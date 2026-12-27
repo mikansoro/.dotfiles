@@ -11,7 +11,8 @@ Audit a running web app the way a careful reviewer would. Visit every path, open
 user flow on each device profile. Capture evidence, then have independent evaluators score each attribute against
 established conventions. Measurements and axe results are ground truth. Evaluator opinion never overrides them.
 
-This skill evaluates. It does not fix. Report findings; change code only when the user asks afterwards.
+This skill evaluates. It does not fix. Report findings; change code only when the user asks afterwards. When they do,
+follow step 8.
 
 ## Inputs
 
@@ -41,6 +42,8 @@ suggest the ignore entry. Do not edit `.gitignore` yourself.
 | `references/rubric.md` | Attributes, the 1 to 5 scale, conventions, and hard score caps |
 | `references/evaluators.md` | Evaluator lenses, the prompt to send, and the score JSON schema |
 | `templates/report.md` | Final report layout |
+| `references/remediation.md` | Commits, PR grouping, PR body, and before and after screenshots when fixing findings |
+| `scripts/upload-pr-images.sh` | Uploads screenshots as attachments on a Forgejo or Gitea PR |
 
 Resolve `{SKILL_DIR}` to this skill's directory before running commands.
 
@@ -202,12 +205,22 @@ The main agent does this step. Never delegate it.
 ## 7. Report
 
 Fill `templates/report.md` into `{OUT}/report.md`. Link screenshots by relative path. Lead with the five findings
-that most improve the experience. Include the desktop versus mobile comparison and the coverage table.
+that most improve the experience. Include the desktop versus mobile comparison and the coverage table. When the app's
+source is local, record the branch and commit the running build came from, so later fixes know what "before" shows.
 
 Close every session you opened with `agent-browser --session {S} close`. Delete the saved auth state files.
 
 In chat, give the report path, the overall scores per profile, the top five findings, and any coverage gaps. Do not
 paste the whole report.
+
+## 8. Fix the findings, when asked
+
+Read `references/remediation.md` and follow it. In short: branch off the latest default branch and make one commit per
+fix in the repository's commit style. Group related commits into PRs, and file deferred findings as issues. Every PR
+that changes what a user sees carries before and after screenshots, uploaded as PR attachments. Before is this audit's
+capture of the base commit. After is a re-capture of the same route, state, and profile on the branch.
+
+Keep `{OUT}` after the report. Its captures are the "before" images.
 
 ## Rules
 
