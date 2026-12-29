@@ -60,6 +60,7 @@
         remmina
         filebot
         forgejo-cli
+        woodpecker-cli
         #unstable.opencode
         
         unstable.discord
