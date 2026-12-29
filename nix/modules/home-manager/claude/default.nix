@@ -66,7 +66,8 @@ in
           };
           mcpServers = {
             atuin = {
-              command = "${pkgs.atuin}/bin/atuin";
+              # Must match the daemon's build, so use the configured package.
+              command = lib.getExe config.programs.atuin.package;
               args = [ "mcp" ];
             };
           };
